@@ -1,0 +1,21 @@
+name = "fantasy-trade-analyzer"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/espn", "/api/*"]
+
+# Share links: create the namespace with `npx wrangler kv namespace create LEAGUES`,
+# then paste the id it prints below and uncomment.
+[[kv_namespaces]]
+binding = "LEAGUES"
+id = "dcb1abb7285241d6a3c331d6af5383ee"
+
+# Optional, for a private league you own. Set the secrets with:
+#   npx wrangler secret put ESPN_SWID
+#   npx wrangler secret put ESPN_S2
+# [vars]
+# LEAGUE_ID = "861645091"
+# ALLOWED_ORIGIN = "https://fantasy-trade-analyzer.<your-subdomain>.workers.dev"

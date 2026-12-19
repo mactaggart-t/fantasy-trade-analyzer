@@ -1,0 +1,134 @@
+:root {
+  --bg: #fafaf7;
+  --fg: #1c1c1a;
+  --mut: #6b6b66;
+  --card: #fff;
+  --bd: #dcdcd4;
+  --ac: #2f6f4f;
+  --pos: #1a7f45;
+  --neg: #c0392b;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #161715;
+    --fg: #ecece6;
+    --mut: #9a9a92;
+    --card: #1f201e;
+    --bd: #33342f;
+    --ac: #5fbf8a;
+    --pos: #5fd08a;
+    --neg: #ff7b6b;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 20px;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+
+h1 { font-size: 22px; margin: 0 0 4px; }
+p.s { color: var(--mut); margin: 0 0 16px; }
+.card { background: var(--card); border: 1px solid var(--bd); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+input { background: var(--bg); color: var(--fg); border: 1px solid var(--bd); border-radius: 8px; padding: 7px 9px; font: inherit; width: 120px; margin: 0 8px 8px 0; }
+select { background: var(--bg); color: var(--fg); border: 1px solid var(--bd); border-radius: 8px; padding: 7px 9px; font: inherit; margin: 0 8px 8px 8px; }
+.platform-options { display: flex; gap: 8px; margin: 8px 0; }
+.keeper-settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.keeper-settings label { display: flex; flex-direction: column; color: var(--mut); font-size: 12px; }
+.keeper-settings input { width: 100%; margin: 4px 0 0; box-sizing: border-box; }
+.platform-options label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--bd); border-radius: 8px; }
+.platform-options input { width: auto; margin: 0; }
+textarea { width: 100%; height: 120px; box-sizing: border-box; background: var(--bg); color: var(--fg); border: 1px solid var(--bd); border-radius: 8px; padding: 8px; font: 12px monospace; }
+button, label.b { background: var(--ac); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; cursor: pointer; display: inline-block; margin: 8px 8px 0 0; }
+.w { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--bd); white-space: nowrap; }
+th:first-child, td:first-child, td.l, th.l { text-align: left; }
+th { color: var(--mut); font-weight: 600; }
+.p { color: var(--pos); }
+.n { color: var(--neg); }
+.m { color: var(--mut); font-size: 12.5px; white-space: normal; }
+details summary { cursor: pointer; color: var(--mut); }
+ul { margin: 4px 0 10px; padding-left: 20px; font-size: 13.5px; }
+li { margin-bottom: 6px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button, .tb button { margin: 0; }
+.tabs button { background: var(--card); color: var(--fg); border: 1px solid var(--bd); border-radius: 99px; padding: 6px 16px; }
+.tabs button.on { background: var(--ac); color: #fff; border-color: var(--ac); }
+.tb { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.tb > div:last-child button { margin: 0 6px 0 0; }
+.hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; }
+.bar i { display: block; height: 14px; border-radius: 4px; min-width: 2px; }
+.bar span { width: 190px; flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 12px; border: 1px solid currentColor; margin-left: 6px; }
+#err { color: var(--neg); }
+
+.trade-card { background: var(--card); border: 1px solid var(--bd); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.trade-head, .trade-verdict, .trade-team-head, .trade-assets { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.trade-head { margin-bottom: 12px; }
+.trade-head b { font-size: 15px; }
+.week-badge { border: 1px solid var(--bd); border-radius: 99px; color: var(--mut); padding: 3px 9px; white-space: nowrap; }
+.trade-verdict { background: var(--bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.trade-verdict div { min-width: 0; }
+.trade-teams { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.trade-team { border: 1px solid var(--bd); border-radius: 10px; padding: 12px; min-width: 0; }
+.trade-team-name { font-weight: 700; overflow-wrap: anywhere; }
+.grade { width: 46px; height: 46px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; font-size: 18px; font-weight: 800; border: 2px solid var(--bd); background: var(--bg); }
+.grade-a { color: var(--pos); border-color: var(--pos); background: color-mix(in srgb, var(--pos) 10%, var(--card)); }
+.grade-b { color: var(--ac); border-color: var(--ac); }
+.grade-c { color: #b7791f; border-color: #b7791f; }
+.grade-d, .grade-f { color: var(--neg); border-color: var(--neg); }
+.trade-assets { align-items: flex-start; margin: 10px 0; }
+.asset-list { min-width: 0; flex: 1; }
+.asset-label { display: block; color: var(--mut); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
+.asset-names { overflow-wrap: anywhere; }
+.trade-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+.trade-stats:has(.trade-stat:nth-child(5)) { grid-template-columns: repeat(5, 1fr); }
+.trade-stat { background: var(--bg); border-radius: 8px; padding: 7px; text-align: center; }
+.trade-stat span { display: block; color: var(--mut); font-size: 11px; }
+.trade-stat b { display: block; font-size: 14px; }
+
+.standings-cards { display: none; }
+.standing-card { border: 1px solid var(--bd); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+.standing-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.standing-name { font-weight: 700; overflow-wrap: anywhere; }
+.standing-rank { width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; border: 1px solid var(--bd); background: var(--bg); font-weight: 800; }
+.standing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.standing-stat { background: var(--bg); border-radius: 8px; padding: 7px; text-align: center; }
+.standing-stat span { display: block; color: var(--mut); font-size: 11px; }
+.standing-stat b { display: block; font-size: 14px; }
+
+@media (max-width: 640px) {
+  body { padding: 12px; padding-top: calc(12px + env(safe-area-inset-top, 0px)); padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  h1 { font-size: 20px; }
+  .card { padding: 12px; border-radius: 12px; }
+  .tb { align-items: stretch; }
+  .tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .tabs button { width: 100%; margin: 0; }
+  .tb > div:last-child { width: 100%; display: flex; }
+  .tb > div:last-child button { flex: 1; margin: 0; }
+  input { width: calc(100% - 18px) !important; max-width: none !important; margin-right: 0; }
+  #lid, #yr, #lw { width: calc(50% - 12px) !important; }
+  button, label.b { min-height: 44px; }
+  .trade-card { padding: 12px; }
+  .trade-teams { grid-template-columns: 1fr; }
+  .trade-team { padding: 10px; }
+  .trade-stats { grid-template-columns: 1fr 1fr; }
+  .trade-verdict { align-items: flex-start; }
+  .week-badge { font-size: 12px; }
+  .w { margin-inline: -12px; padding-inline: 12px; }
+  .m { line-height: 1.4; }
+  textarea { height: 160px; }
+  .standings-table { display: none; }
+  .standings-cards { display: block; }
+  .keeper-settings { grid-template-columns: 1fr; }
+}
